@@ -19,11 +19,11 @@ Odłożone do kolejnych iteracji (v2+):
 
 2. widoki wstęp
 
-Widok                              Potrzebne dane                          Funkcjonalność
-W01 Logowanie i rejestracja        Użytkownik                              F01 Rejestracja i logowanie numerem telefonu.
-W02 Formularz wezwania pomocy      Użytkownik, Zgłoszenie                  F02 Podanie lokalizacji (GPS/ręcznie), F03 Wysłanie danych pojazdu.
-W03 Status aktywnego zgłoszenia    Zgłoszenie                              F05 Podgląd aktualnego statusu i komunikatów.
-W04 Panel dyspozytora              Użytkownik, Dyspozytor, Zgłoszenie      F04 Odbiór zgłoszenia, przypisanie lawety i zmiana statusu.
+Widok                              Potrzebne dane                                  Funkcjonalność
+W01 Logowanie i rejestracja        Użytkownik                                      F01 Rejestracja i logowanie numerem telefonu.
+W02 Formularz wezwania pomocy      Użytkownik, Zgłoszenie                          F02 Podanie lokalizacji (GPS/ręcznie), F03 Wysłanie danych pojazdu.
+W03 Status aktywnego zgłoszenia    Zgłoszenie                                      F05 Podgląd aktualnego statusu i komunikatów.
+W04 Panel dyspozytora              Użytkownik, Dyspozytor, Zgłoszenie, laweta      F04 Odbiór zgłoszenia, przypisanie lawety i zmiana statusu.
 
 3. widoki
 
@@ -52,21 +52,23 @@ Po poprawnym działaniu: Po kliknięciu „Odśwież” (lub po wejściu na ekra
 Po błędzie: Brak zasięgu/internetu – komunikat „Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie”.   
 
 W04 – Panel dyspozytora (widok webowy)
-Kto korzysta i po co: Dyspozytor – żeby odbierać nowe wezwania od kierowców, ręcznie przypisywać lawetę i zmieniać statusy.   
+Kto korzysta i po co: Dyspozytor – żeby odbierać nowe wezwania od kierowców, ręcznie przypisywać dostępną lawetę i zmieniać statusy.   
 Dane wprowadzane: Wybór nowego statusu z listy, wpisanie numeru/nazwy przypisanej lawety oraz opcjonalny powód odrzucenia.   
 Dane wyświetlane: Pasek górny z przyciskiem „Wyloguj”, tabela/lista aktywnych zgłoszeń (numer telefonu kierowcy, współrzędne GPS lub ręczny adres, dane auta, aktualny status) oraz przyciski zapisu zmian przy każdym wierszu.   
 Po poprawnym działaniu: Zmiana zapisuje się w bazie i wyskakuje komunikat „Zaktualizowano status zgłoszenia”. Po ustawieniu „Zakończone” lub „Odrzucone” zgłoszenie znika z listy aktywnych (dane wrażliwe nie są już widoczne).  
 Po błędzie: Próba ustawienia statusu „Odrzucone” bez wpisania powodu blokuje zapis i pokazuje komunikat „Wpisz powód odrzucenia zgłoszenia”.
 
+4. struktura bazy danych
 
-| :--- | :--- |
-| **Użytkownik** | `id` (PK, liczba), `numer_telefonu` (tekst), `email` (tekst), `haslo_hash` (tekst), `czy_zweryfikowany` (wartość logiczna), `data_utworzenia` (data i godzina) |
-| **Dyspozytor** | `id` (PK, liczba), `login` (tekst), `haslo_hash` (tekst), `imie_nazwisko` (tekst) |
-| **Laweta** | `id` (PK, liczba), `nr_rejestracyjny` (tekst), `opis_pojazdu` (tekst), `czy_dostepna` (wartość logiczna) |
-| **Zgłoszenie** | `id` (PK, liczba), `uzytkownik_id` (FK, liczba), `dyspozytor_id` (FK, liczba – opcjonalny), `laweta_id` (FK, liczba – opcjonalny), `szerokosc_gps` (liczba), `dlugosc_gps` (liczba), `adres_reczny` (tekst), `marka_pojazdu` (tekst), `kolor_pojazdu` (tekst), `nr_rejestracyjny_pojazdu` (tekst), `status` (tekst), `powod_odrzucenia` (tekst), `data_utworzenia` (data i godzina), `data_zakonczenia` (data i godzina) |
+Tabela          Podstawowe pola
+Użytkownik      id (PK, liczba), numer_telefonu (tekst), email (tekst), haslo_hash (tekst), czy_zweryfikowany (wartość logiczna), data_utworzenia (data i godzina)
+Dyspozytor      id (PK, liczba), login (tekst), haslo_hash (tekst), imie_nazwisko (tekst)
+Laweta          id (PK, liczba), nr_rejestracyjny (tekst), opis_pojazdu (tekst), czy_dostepna (wartość logiczna)
+Zgłoszenie      id (PK, liczba), uzytkownik_id (FK, liczba), dyspozytor_id (FK, liczba - opcjonalny), laweta_id (FK, liczba - opcjonalny), szerokosc_gps (liczba), dlugosc_gps (liczba), adres_reczny (tekst), marka_pojazdu (tekst), kolor_pojazdu (tekst), nr_rejestracyjny_pojazdu (tekst), status (tekst), powod_odrzucenia (tekst), data_utworzenia (data i godzina), data_zakonczenia (data i godzina)
 
+5. Funkcjonalności MVP v1
 
-F01 – Rejestracja i logowanie użytkownika
+F01 – Rejestracja i logowanie użytkownika:
 
     Użytkownik: Kierowca samochodu osobowego.
 
@@ -136,7 +138,9 @@ F05 – Podgląd bieżącego statusu zgłoszenia i komunikatów
 
     Sytuacja błędna / ograniczenie: Brak połączenia z internetem podczas odświeżania – aplikacja zachowuje ostatni pobrany status na ekranie i wyświetla komunikat o braku sieci z opcją ręcznego ponowienia próby.
 
-6. Kierunek kolejnej iteracji – v2
+6.
+
+7. Kierunek kolejnej iteracji – v2
 
 Dodawanie zdjęć uszkodzeń (F06)
 Cel: Ułatwienie dyspozytorowi oceny skali awarii i doboru odpowiedniego sprzętu (np. lawety z dźwigiem).
