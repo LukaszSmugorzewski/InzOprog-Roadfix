@@ -17,8 +17,8 @@
 W wersji MVP (v1) projektu Roadfix zdecydowaliśmy się na zestaw Python 3 + Flask, HTML/CSS/JavaScript oraz bazę SQLite, stawiając na prostotę uruchomienia i stabilną pracę lokalną. Wybór jednego lekkiego serwera we Flasku pozwala szybko połączyć widoki, logikę walidacji, przejścia statusów oraz zapis w bazie bez rozbudowanej konfiguracji. Na potrzeby lokalnego prototypu v1 ekrany kierowcy (W01–W03) realizujemy jako responsywny widok mobilny (mobile-first) w przeglądarce, a panel dyspozytora (W04) jako widok webowy, co pozwala uniknąć czasochłonnej konfiguracji emulatorów Androida/iOS. Wykorzystanie czystego HTML, CSS i JavaScriptu bez ciężkich frameworków frontendowych ułatwia nam zrozumienie i wspólny przegląd całego kodu. Baza SQLite (przez wbudowany moduł `sqlite3`) przechowuje tabele projektu w jednym lokalnym pliku bez konieczności instalowania osobnego serwera bazodanowego, a jednocześnie obsługuje klucze obce i transakcje. Cały zestaw jest bezpłatny, działa tak samo u obu członków zespołu i w pełni wystarcza do realizacji funkcji F01–F05.
 
 ## Narzędzia i wersje
-- **Python:** [np. 3.12.x] (`py -3 --version` / `python3 --version`)
-- **Flask:** [sprawdź po instalacji: `pip show flask` lub wpisz 3.x]
+- **Python:** 3.15.2
+- **Flask:** 26.3.1
 - **SQLite (wbudowane w Pythona):** moduł `sqlite3`
 - **Git:** [np. 2.47.x] (`git --version`)
-- **Visual Studio Code:** [np. 1.95.x] (`code --version`)
+- **Visual Studio Code:** 1.150.0
