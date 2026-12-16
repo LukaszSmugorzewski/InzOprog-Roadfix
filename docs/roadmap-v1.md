@@ -44,15 +44,15 @@ W pierwszej wersji kierowca zakłada konto przypisane do numeru telefonu i w raz
 **W03 – Status aktywnego zgłoszenia**
 - Kto korzysta i po co: Kierowca – żeby na bieżąco sprawdzać, na jakim etapie jest jego wezwanie i czy laweta już wyjechała.
 - Dane wprowadzane: Brak (widok odświeża się automatycznie co 10–15 sekund oraz ręcznie po kliknięciu przycisku „Odśwież status”).
-- Dane wyświetlane: Aktualny status zgłoszenia („Oczekujące na dyspozytora”, „Przyjęte”, „Oczekujące na sprzęt”, „Laweta w drodze”, „Zakończone”, „Odrzucone”), podsumowanie podanych danych auta i lokalizacji, ewentualny komunikat od dyspozytora (w tym powód odrzucenia wraz ze wskazówką kontaktu z ubezpieczycielem Assistance lub inną lokalną pomocą drogową) oraz przycisk „Odśwież status”.
-- Po poprawnym działaniu: Ekran automatycznie pobiera zmiany statusu z bazy lub aktualizuje je natychmiast po kliknięciu „Odśwież status”. Gdy status zmieni się na „Zakończone” lub „Odrzucone”, kierowca widzi komunikat końcowy (wraz z ewentualnym powodem odrzucenia) oraz przycisk powrotu do nowego zgłoszenia (W02).
+- Dane wyświetlane: Aktualny status zgłoszenia („Oczekujące na dyspozytora”, „Przyjęte”, „Oczekujące na sprzęt”, „Laweta w drodze”, „Zakończone”, „Odrzucone”), podsumowanie podanych danych auta i lokalizacji (dla aktywnego zgłoszenia), ewentualny komunikat od dyspozytora (w tym powód odrzucenia wraz ze wskazówką kontaktu z ubezpieczycielem Assistance lub inną lokalną pomocą drogową) oraz przycisk „Odśwież status”.
+- Po poprawnym działaniu: Ekran automatycznie pobiera zmiany statusu z bazy lub aktualizuje je natychmiast po kliknięciu „Odśwież status”. Gdy status zmieni się na „Zakończone” lub „Odrzucone”, pola lokalizacji oraz numeru rejestracyjnego znikają z podsumowania (zastępuje je komunikat „Dane wrażliwe zostały usunięte po zakończeniu obsługi”), a kierowca widzi wyłącznie status końcowy, markę i kolor auta, ewentualny powód odrzucenia oraz przycisk powrotu do nowego zgłoszenia (W02).
 - Po błędzie: Brak zasięgu/internetu – aplikacja zachowuje ostatni pobrany stan i wyświetla komunikat „Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie”.
 
 **W04 – Panel dyspozytora (widok webowy)**
 - Kto korzysta i po co: Dyspozytor – żeby odbierać nowe wezwania od kierowców, przypisywać dostępną lawetę i zmieniać statusy obsługi.
 - Dane wprowadzane: Wybór nowego statusu z listy, wybór dostępnej lawety z listy oraz obowiązkowy powód w przypadku odrzucenia zgłoszenia.
 - Dane wyświetlane: Pasek górny z przyciskiem „Wyloguj”, automatycznie odświeżana (co 5–10 sekund) tabela aktywnych zgłoszeń z wizualnym oznaczeniem nowych wezwań („NOWE”) i opcjonalnym sygnałem dźwiękowym (numer telefonu kierowcy, współrzędne GPS i/lub ręczny adres, dane auta, aktualny status) oraz przyciski zapisu zmian przy każdym wierszu.
-- Po poprawnym działaniu: Zmiana zapisuje się w bazie i pojawia się komunikat „Zaktualizowano status zgłoszenia”. Po ustawieniu „Zakończone” lub „Odrzucone” zgłoszenie znika z listy aktywnych w W04, a dane wrażliwe zostają w bazie zanonimizowane.
+- Po poprawnym działaniu: Zmiana zapisuje się w bazie i pojawia się komunikat „Zaktualizowano status zgłoszenia”. Po ustawieniu „Zakończone” lub „Odrzucone” zgłoszenie znika z listy aktywnych w W04, a dane wrażliwe zostają w bazie spseudonimizowane.
 - Po błędzie: Próba ustawienia statusu „Odrzucone” bez wpisania powodu lub próba przypisania lawety zajętej chwilę wcześniej przez innego dyspozytora blokuje zapis i wyświetla komunikat walidacyjny.
 
 ### 4. Struktura bazy danych
@@ -69,10 +69,10 @@ W pierwszej wersji kierowca zakłada konto przypisane do numeru telefonu i w raz
 - `Dyspozytor` -> `Zgłoszenie` (1:N) – jeden dyspozytor może obsługiwać wiele zgłoszeń.
 - `Laweta` -> `Zgłoszenie` (1:N) – jedna laweta może być przypisana do wielu zgłoszeń w historii, ale tylko do jednego aktywnego w danym momencie.
 
-**Zasady retencji i anonimizacji danych:**
+**Zasady retencji i pseudonimizacji danych:**
 - **Dostęp podczas obsługi:** dane wrażliwe aktywnego zgłoszenia (`numer_telefonu` użytkownika, `szerokosc_gps`, `dlugosc_gps`, `adres_reczny`, `nr_rejestracyjny_pojazdu`) są widoczne wyłącznie dla zalogowanego dyspozytora w panelu W04.
-- **Natychmiastowa anonimizacja po zamknięciu:** w chwili zmiany statusu na `Zakończone` lub `Odrzucone` system nadpisuje wartością `NULL` pola `szerokosc_gps`, `dlugosc_gps`, `adres_reczny` oraz `nr_rejestracyjny_pojazdu` i ukrywa zgłoszenie w panelu W04.
-- **Okres przechowywania historii:** zanonimizowany rekord (`data_utworzenia`, `data_zakonczenia`, `status`, `marka_pojazdu`, `kolor_pojazdu`, `powod_odrzucenia`) przechowywany jest przez **12 miesięcy** na potrzeby statystyk i reklamacji, po czym jest trwale usuwany.
+- **Natychmiastowe czyszczenie danych po zamknięciu (pseudonimizacja):** w chwili zmiany statusu na `Zakończone` lub `Odrzucone` system nadpisuje wartością `NULL` pola `szerokosc_gps`, `dlugosc_gps`, `adres_reczny` oraz `nr_rejestracyjny_pojazdu` i ukrywa zgłoszenie w panelu W04. Klucz `uzytkownik_id` zostaje świadomie zachowany, aby umożliwić wyświetlenie wyniku zgłoszenia kierowcy w W03 (do czasu utworzenia kolejnego zgłoszenia) oraz rozpatrywanie ewentualnych reklamacji.
+- **Okres przechowywania historii:** spseudonimizowany rekord (`uzytkownik_id`, `data_utworzenia`, `data_zakonczenia`, `status`, `marka_pojazdu`, `kolor_pojazdu`, `powod_odrzucenia`) przechowywany jest przez **12 miesięcy** wyłącznie w celach statystycznych i reklamacyjnych, po czym jest trwale usuwany (lub wyzerowywany w polu `uzytkownik_id` w razie wcześniejszego usunięcia konta przez kierowcę).
 
 ### 5. Funkcjonalności MVP v1
 
@@ -109,8 +109,8 @@ W pierwszej wersji kierowca zakłada konto przypisane do numeru telefonu i w raz
   - Dyspozytor przejmuje zgłoszenie do obsługi, zmieniając status z `Oczekujące na dyspozytora` na `Przyjęte` (zapisuje się `dyspozytor_id`).
   - Następnie przypisuje wolną lawetę (status `Laweta w drodze`, zapis `laweta_id`) lub kolejkuje zgłoszenie jako `Oczekujące na sprzęt`. Przypisanie lawety odbywa się w atomowej transakcji bazodanowej (warunkowa aktualizacja `czy_dostepna = false` tylko wtedy, gdy `czy_dostepna = true`), co uniemożliwia jednoczesne przypisanie tej samej lawety do dwóch zgłoszeń.
   - Odrzucenie zgłoszenia (`Odrzucone` z obowiązkowym `powod_odrzucenia`) jest dozwolone wyłącznie przed wysłaniem lawety (ze statusów `Oczekujące na dyspozytora`, `Przyjęte`, `Oczekujące na sprzęt`).
-  - Zakończenie usługi (`Zakończone`) może wykonać wyłącznie dyspozytor w W04 po potwierdzeniu realizacji przez kierowcę lawety. Zmiana na `Zakończone` zapisuje `data_zakonczenia`, automatycznie ustawia `Laweta.czy_dostepna = true` i uruchamia natychmiastową anonimizację danych wrażliwych w rekordzie (podobnie jak `Odrzucone`).
-- Warunek potwierdzający: Poprawna kolejność przejść statusów, atomowe zajęcie dostępnej lawety przy wysyłce oraz jej zwolnienie i anonimizacja danych po zamknięciu zgłoszenia.
+  - Zakończenie usługi (`Zakończone`) może wykonać wyłącznie dyspozytor w W04 po potwierdzeniu realizacji przez kierowcę lawety. Zmiana na `Zakończone` zapisuje `data_zakonczenia`, automatycznie ustawia `Laweta.czy_dostepna = true` i uruchamia natychmiastową pseudonimizację danych wrażliwych w rekordzie (podobnie jak `Odrzucone`).
+- Warunek potwierdzający: Poprawna kolejność przejść statusów, atomowe zajęcie dostępnej lawety przy wysyłce oraz jej zwolnienie i pseudonimizacja danych po zamknięciu zgłoszenia.
 - Sytuacja błędna / ograniczenie: Próba odrzucenia zgłoszenia bez podania `powod_odrzucenia`, próba odrzucenia zgłoszenia będącego już w statusie `Laweta w drodze` lub próba przypisania lawety zajętej chwilę wcześniej przez innego dyspozytora – system blokuje zapis i wyświetla komunikat walidacyjny.
 
 **F05 – Podgląd bieżącego statusu zgłoszenia i komunikatów**
