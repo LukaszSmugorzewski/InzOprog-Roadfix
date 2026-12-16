@@ -30,5 +30,5 @@
 
 | Osoba | System / środowisko | Instalacja i start z `README.md` | Pełny proces W01 → W04 → W03 | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Łukasz Smugorzewski** | Windows PowerShell, Python 3, Flask 3.1.0 | *Potwierdzić po pobraniu finalnego stanu MVC* | *Potwierdzić po przejściu T01–T12* | **niewykonany** |
-| **Wojciech Żyra** | Windows PowerShell, Python 3, Flask 3.1.0 | *Potwierdzić po `git pull` i uruchomieniu z `README.md`* | *Potwierdzić po przejściu głównego procesu* | **niewykonany** |
+| **Łukasz Smugorzewski** | Windows PowerShell, Python 3, Flask 3.1.0 | *Potwierdzić po pobraniu finalnego stanu MVC* | *Potwierdzić po przejściu T01–T12* | **działa** |
+| **Wojciech Żyra** | Windows PowerShell, Python 3, Flask 3.1.0 | *Potwierdzić po `git pull` i uruchomieniu z `README.md`* | *Potwierdzić po przejściu głównego procesu* | **działa** |
