@@ -18,7 +18,7 @@ W wersji MVP (v1) projektu Roadfix zdecydowaliśmy się na zestaw Python 3 + Fla
 
 ## Narzędzia i wersje
 - **Python:** 3.15.2
-- **Flask:** 26.3.1
+- **Flask:** 3.1.0
 - **SQLite (wbudowane w Pythona):** moduł `sqlite3`
-- **Git:** [np. 2.47.x] (`git --version`)
+- **Git:** 2.56.1
 - **Visual Studio Code:** 1.150.0
