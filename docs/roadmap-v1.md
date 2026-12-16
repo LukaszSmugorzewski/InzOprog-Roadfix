@@ -1,5 +1,5 @@
 
-1. Cel i granice wersji v1
+### 1. Cel i granice wersji v1
    
 -Tytuł projektu: Roadfix – aplikacja mobilna dla kierowców do szybszego wzywania pomocy drogowej.
 -Główny odbiorca: Kierowcy samochodów osobowych potrzebujący pomocy technicznej na drodze oraz dyspozytorzy firmy pomocy drogowej.
@@ -18,15 +18,16 @@ Odłożone do kolejnych iteracji (v2+):
 -F07 (śledzenie lawety na mapie), 
 -F08 (płatności kartą w aplikacji). 
 
-2. widoki wstęp
+### 2. Widoki wstęp
 
-Widok                              Potrzebne dane                                  Funkcjonalność
-W01 Logowanie i rejestracja        Użytkownik                                      F01 Rejestracja i logowanie numerem telefonu.
-W02 Formularz wezwania pomocy      Użytkownik, Zgłoszenie                          F02 Podanie lokalizacji (GPS/ręcznie), F03 Wysłanie danych pojazdu.
-W03 Status aktywnego zgłoszenia    Zgłoszenie                                      F05 Podgląd aktualnego statusu i komunikatów.
-W04 Panel dyspozytora              Użytkownik, Dyspozytor, Zgłoszenie, Laweta      F04 Odbiór zgłoszenia, przypisanie lawety i zmiana statusu.
+| Widok | Potrzebne dane | Funkcjonalność |
+| :--- | :--- | :--- |
+| **W01 Logowanie i rejestracja** | Użytkownik | F01 Rejestracja i logowanie numerem telefonu. |
+| **W02 Formularz wezwania pomocy** | Użytkownik, Zgłoszenie | F02 Podanie lokalizacji (GPS/ręcznie), F03 Wysłanie danych pojazdu. |
+| **W03 Status aktywnego zgłoszenia** | Zgłoszenie | F05 Podgląd aktualnego statusu i komunikatów. |
+| **W04 Panel dyspozytora** | Użytkownik, Dyspozytor, Zgłoszenie, Laweta | F04 Odbiór zgłoszenia, przypisanie lawety i zmiana statusu. |
 
-3. widoki
+### 3. widoki
 
 W01 – Ekran logowania i rejestracji
 Kto korzysta i po co: Kierowca – żeby założyć konto na swój numer telefonu albo zalogować się do aplikacji przed wezwaniem pomocy.   
@@ -59,20 +60,21 @@ Dane wyświetlane: Pasek górny z przyciskiem „Wyloguj”, tabela/lista aktywn
 Po poprawnym działaniu: Zmiana zapisuje się w bazie i wyskakuje komunikat „Zaktualizowano status zgłoszenia”. Po ustawieniu „Zakończone” lub „Odrzucone” zgłoszenie znika z listy aktywnych (dane wrażliwe nie są już widoczne).  
 Po błędzie: Próba ustawienia statusu „Odrzucone” bez wpisania powodu blokuje zapis i pokazuje komunikat „Wpisz powód odrzucenia zgłoszenia”.
 
-4. struktura bazy danych
+### 4. Struktura bazy danych
 
-Tabela          Podstawowe pola
-Użytkownik      id (PK, liczba), numer_telefonu (tekst), email (tekst), haslo_hash (tekst), czy_zweryfikowany (wartość logiczna), data_utworzenia (data i godzina)
-Dyspozytor      id (PK, liczba), login (tekst), haslo_hash (tekst), imie_nazwisko (tekst)
-Laweta          id (PK, liczba), nr_rejestracyjny (tekst), opis_pojazdu (tekst), czy_dostepna (wartość logiczna)
-Zgłoszenie      id (PK, liczba), uzytkownik_id (FK, liczba), dyspozytor_id (FK, liczba - opcjonalny), laweta_id (FK, liczba - opcjonalny), szerokosc_gps (liczba), dlugosc_gps (liczba), adres_reczny (tekst), marka_pojazdu (tekst), kolor_pojazdu (tekst), nr_rejestracyjny_pojazdu (tekst), status (tekst), powod_odrzucenia (tekst), data_utworzenia (data i godzina), data_zakonczenia (data i godzina)
+| Tabela | Podstawowe pola |
+| :--- | :--- |
+| **Użytkownik** | `id` (PK, liczba), `numer_telefonu` (tekst), `email` (tekst), `haslo_hash` (tekst), `czy_zweryfikowany` (wartość logiczna), `data_utworzenia` (data i godzina) |
+| **Dyspozytor** | `id` (PK, liczba), `login` (tekst), `haslo_hash` (tekst), `imie_nazwisko` (tekst) |
+| **Laweta** | `id` (PK, liczba), `nr_rejestracyjny` (tekst), `opis_pojazdu` (tekst), `czy_dostepna` (wartość logiczna) |
+| **Zgłoszenie** | `id` (PK, liczba), `uzytkownik_id` (FK, liczba), `dyspozytor_id` (FK, liczba - opcjonalny), `laweta_id` (FK, liczba - opcjonalny), `szerokosc_gps` (liczba), `dlugosc_gps` (liczba), `adres_reczny` (tekst), `marka_pojazdu` (tekst), `kolor_pojazdu` (tekst), `nr_rejestracyjny_pojazdu` (tekst), `status` (tekst), `powod_odrzucenia` (tekst), `data_utworzenia` (data i godzina), `data_zakonczenia` (data i godzina) |
 
-Relacje i krotności:
-- Użytkownik -> Zgłoszenie (1:N)
-- Dyspozytor -> Zgłoszenie (1:N)
-- Laweta -> Zgłoszenie (1:N)
+**Relacje i krotności:**
+- `Użytkownik` -> `Zgłoszenie` (1:N)
+- `Dyspozytor` -> `Zgłoszenie` (1:N)
+- `Laweta` -> `Zgłoszenie` (1:N)
 
-5. Funkcjonalności MVP v1
+### 5. Funkcjonalności MVP v1
 
 F01 – Rejestracja i logowanie użytkownika:
 
@@ -119,17 +121,19 @@ Oczekiwane działanie: Użytkownik w W03 widzi aktualny etap realizacji swojego 
 Warunek potwierdzający: Status i komunikaty widoczne w W03 są zgodne z aktualnym stanem rekordu w tabeli Zgłoszenie.
 Sytuacja błędna / ograniczenie: Brak połączenia z internetem podczas odświeżania – aplikacja zachowuje ostatni pobrany status na ekranie i wyświetla komunikat o braku sieci z opcją ręcznego ponowienia próby.
 
-6. Mapa prac dla iteracji v1
+### 6. Mapa prac dla iteracji v1
 
-Etap / Zadanie                        Osoba odpowiedzialna   Zależność              Termin           Oczekiwany rezultat
-Cel i granice v1                      Łukasz, Wojciech       README z Lab 01        04.11.2026       Spisany cel v1 i wybrane funkcje MVP (F01-F05).
-Projekt widoków (W01-W03)             Łukasz                 Cel i granice v1       10.12.2026       Szkice ekranów kierowcy + opis danych i błędów.
-Projekt widoku (W04 - dyspozytor)     Wojciech               Cel i granice v1       10.12.2026       Szkic panelu webowego + obsługa statusów i lawet.
-Projekt struktury bazy danych         Wojciech               Widoki W01-W04         11.12.2026       Tabele, pola, klucze PK/FK i schemat relacji 1:N.
-Szczegółowy opis funkcji F01-F05      Łukasz, Wojciech       Widoki i baza          12.12.2026       Opisy działania, warunków poprawności i błędów.
-Sprawdzenie spójności i publikacja    Łukasz, Wojciech       Wszystkie powyższe     16.12.2026       Zaktualizowane README, roadmap-v1, szkice i commity.
+| Etap / Zadanie | Osoba odpowiedzialna | Zależność | Termin | Oczekiwany rezultat |
+| :--- | :--- | :--- | :--- | :--- |
+| Cel i granice v1 | Łukasz, Wojciech | README z Lab 01 | 04.11.2026 | Spisany cel v1 i wybrane funkcje MVP (F01-F05). |
+| Projekt widoków (W01-W03) | Łukasz | Cel i granice v1 | 10.12.2026 | Szkice ekranów kierowcy + opis danych i błędów. |
+| Projekt widoku (W04 - dyspozytor) | Wojciech | Cel i granice v1 | 10.12.2026 | Szkic panelu webowego + obsługa statusów i lawet. |
+| Projekt struktury bazy danych | Wojciech | Widoki W01-W04 | 11.12.2026 | Tabele, pola, klucze PK/FK i schemat relacji 1:N. |
+| Szczegółowy opis funkcji F01-F05 | Łukasz, Wojciech | Widoki i baza | 12.12.2026 | Opisy działania, warunków poprawności i błędów. |
+| Sprawdzenie spójności i publikacja | Łukasz, Wojciech | Wszystkie powyższe | 16.12.2026 | Zaktualizowane README, roadmap-v1, szkice i commity. |
 
-7. Kierunek kolejnej iteracji – v2
+
+### 7. Kierunek kolejnej iteracji – v2
 
 Dodawanie zdjęć uszkodzeń (F06)
 Cel: Ułatwienie dyspozytorowi oceny skali awarii i doboru odpowiedniego sprzętu (np. lawety z dźwigiem).
