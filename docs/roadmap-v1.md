@@ -14,9 +14,9 @@ Dzięki temu kierowca ma pewność, że pomoc została wezwana i zna bieżący e
 Wybrane funkcje MVP (v1): F01, F02, F03, F04, F05.   
 
 Odłożone do kolejnych iteracji (v2+): 
--F06 (dodawanie zdjęć zdarzenia), 
--F07 (śledzenie lawety na mapie), 
--F08 (płatności kartą w aplikacji). 
+- F06 (dodawanie zdjęć zdarzenia), 
+- F07 (śledzenie lawety na mapie), 
+- F08 (płatności kartą w aplikacji). 
 
 ### 2. Widoki wstęp
 
@@ -27,16 +27,16 @@ Odłożone do kolejnych iteracji (v2+):
 | **W03 Status aktywnego zgłoszenia** | Zgłoszenie | F05 Podgląd aktualnego statusu i komunikatów. |
 | **W04 Panel dyspozytora** | Użytkownik, Dyspozytor, Zgłoszenie, Laweta | F04 Odbiór zgłoszenia, przypisanie lawety i zmiana statusu. |
 
-### 3. widoki
+### 3. Widoki
 
-W01 – Ekran logowania i rejestracji
+**W01 – Ekran logowania i rejestracji**
 - Kto korzysta i po co: Kierowca – żeby założyć konto na swój numer telefonu albo zalogować się do aplikacji przed wezwaniem pomocy.   
 - Dane wprowadzane: Numer telefonu (login), e-mail (tylko przy rejestracji, do kontaktu), hasło oraz kod weryfikacyjny SMS.   
 - Dane wyświetlane: Logo Roadfix, przełącznik „Logowanie / Rejestracja”, pola formularza i przycisk zatwierdzający.   
 - Po poprawnym działaniu: Aplikacja przenosi kierowcę do formularza zgłoszenia (W02) albo od razu do ekranu statusu (W03), jeśli ma już aktywne wezwanie.   
 - Po błędzie: Wyświetla się czerwony komunikat pod formularzem, np. „Błędny numer telefonu lub hasło”, „Kod SMS jest nieprawidłowy” albo „Konto na ten numer już istnieje”.  
 
-W02 – Formularz wezwania pomocy
+**W02 – Formularz wezwania pomocy**
 - Kto korzysta i po co: Kierowca – żeby szybko podać, gdzie stoi i jakim autem jedzie, a potem wysłać zgłoszenie do firmy.   
 - Dane wprowadzane: Lokalizacja (pobierana automatycznie z GPS albo wpisywana ręcznie jako adres/punkt orientacyjny), marka auta, kolor, numer rejestracyjny.  
 - Dane wyświetlane: Nagłówek z przyciskiem „Wyloguj”, status pobrania GPS (np. „Pobrano współrzędne” lub pole na ręczny adres), pola na dane pojazdu i duży przycisk „Wezwij pomoc”.   
@@ -46,14 +46,14 @@ W02 – Formularz wezwania pomocy
   - Puste pola auta – komunikat „Uzupełnij wszystkie dane pojazdu”.   
   - Próba wysłania kolejnego zgłoszenia – komunikat „Masz już jedno aktywne zgłoszenie”.
 
-W03 – Status aktywnego zgłoszenia
+**W03 – Status aktywnego zgłoszenia**
 - Kto korzysta i po co: Kierowca – żeby sprawdzić, na jakim etapie jest jego wezwanie i czy laweta już wyjechała.   
 - Dane wprowadzane: Brak (tylko kliknięcie przycisku „Odśwież status”).   
 - Dane wyświetlane: Aktualny status zgłoszenia (np. „Oczekujące na dyspozytora”, „Przyjęte”, „Oczekujące na sprzęt”, „Laweta w drodze”), podsumowanie podanych danych auta i lokalizacji, ewentualny komunikat od dyspozytora (np. powód odrzucenia) oraz przycisk „Odśwież”.   
-- Po poprawnym działaniu: Po kliknięciu „Odśwież” (lub po wejściu na ekran) pokazuje się aktualny status z bazy. Gdy status zmieni się na „Zakończone” lub „Odrzucone”, pojawia się przycisk - powrotu do nowego zgłoszenia (W02).   
+- Po poprawnym działaniu: Po kliknięciu „Odśwież” (lub po wejściu na ekran) pokazuje się aktualny status z bazy. Gdy status zmieni się na „Zakończone” lub „Odrzucone”, pojawia się przycisk powrotu do nowego zgłoszenia (W02).   
 - Po błędzie: Brak zasięgu/internetu – komunikat „Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie”.   
 
-W04 – Panel dyspozytora (widok webowy)
+**W04 – Panel dyspozytora (widok webowy)**
 - Kto korzysta i po co: Dyspozytor – żeby odbierać nowe wezwania od kierowców, ręcznie przypisywać dostępną lawetę i zmieniać statusy.   
 - Dane wprowadzane: Wybór nowego statusu z listy, wybór dostępnej lawety z listy oraz opcjonalny powód odrzucenia.   
 - Dane wyświetlane: Pasek górny z przyciskiem „Wyloguj”, tabela/lista aktywnych zgłoszeń (numer telefonu kierowcy, współrzędne GPS lub ręczny adres, dane auta, aktualny status) oraz przyciski zapisu zmian przy każdym wierszu.   
@@ -76,7 +76,7 @@ W04 – Panel dyspozytora (widok webowy)
 
 ### 5. Funkcjonalności MVP v1
 
-F01 – Rejestracja i logowanie użytkownika:
+**F01 – Rejestracja i logowanie użytkownika**
 
 - Użytkownik: Kierowca samochodu osobowego.
 - Powiązany widok: W01 (Ekran rejestracji i logowania).
@@ -85,7 +85,7 @@ F01 – Rejestracja i logowanie użytkownika:
 - Warunek potwierdzający: Numer telefonu ma poprawny format, nie istnieje jeszcze w bazie, a kod weryfikacyjny jest poprawny.
 - Sytuacja błędna / ograniczenie: Próba rejestracji na już zajęty numer telefonu lub wpisanie błędnego kodu weryfikacyjnego – system blokuje utworzenie konta i wyświetla odpowiedni komunikat.
 
-F02 – Udostępnienie lokalizacji zdarzenia (GPS lub adres ręczny)
+**F02 – Udostępnienie lokalizacji zdarzenia (GPS lub adres ręczny)**
 
 - Użytkownik: Kierowca samochodu osobowego.
 - Powiązany widok: W02 (Formularz wezwania pomocy).
@@ -94,7 +94,7 @@ F02 – Udostępnienie lokalizacji zdarzenia (GPS lub adres ręczny)
 - Warunek potwierdzający: Zgłoszenie zawiera poprawne współrzędne GPS albo niepusty tekst w polu adres_reczny.
 - Sytuacja błędna / ograniczenie: Brak dostępu do GPS przy jednoczesnym pozostawieniu pustego pola adresu – system blokuje przejście dalej i informuje o konieczności podania lokalizacji.
 
-F03 – Podanie danych pojazdu i wysłanie zgłoszenia
+**F03 – Podanie danych pojazdu i wysłanie zgłoszenia**
 
 - Użytkownik: Kierowca samochodu osobowego.
 - Powiązany widok: W02 (Formularz wezwania pomocy) oraz W03 (Ekran statusu zgłoszenia).
@@ -103,7 +103,7 @@ F03 – Podanie danych pojazdu i wysłanie zgłoszenia
 - Warunek potwierdzający: Wszystkie dane pojazdu są wypełnione, a użytkownik nie ma innego aktywnego zgłoszenia w bazie.
 - Sytuacja błędna / ograniczenie: Użytkownik posiada już aktywne zgłoszenie (status inny niż Zakończone lub Odrzucone) – system blokuje utworzenie kolejnego rekordu (ochrona przed spamem) i wyświetla komunikat z przekierowaniem do bieżącego zgłoszenia w W03.
 
-F04 – Obsługa zgłoszenia i zarządzanie statusem przez dyspozytora
+**F04 – Obsługa zgłoszenia i zarządzanie statusem przez dyspozytora**
 
 - Użytkownik: Dyspozytor.
 - Powiązany widok: W04 (Panel webowy dyspozytora – lista i szczegóły zgłoszenia).
@@ -112,7 +112,7 @@ F04 – Obsługa zgłoszenia i zarządzanie statusem przez dyspozytora
 - Warunek potwierdzający: Nowy status zostaje zapisany w tabeli Zgłoszenie, a przy przypisywaniu lawety jej pole czy_dostepna ma wartość true.
 - Sytuacja błędna / ograniczenie: Próba odrzucenia zgłoszenia bez wypełnienia pola powod_odrzucenia lub próba przypisania już zajętej lawety – system blokuje zapis i wyświetla komunikat walidacyjny.
 
-F05 – Podgląd bieżącego statusu zgłoszenia i komunikatów
+**F05 – Podgląd bieżącego statusu zgłoszenia i komunikatów**
 
 - Użytkownik: Kierowca samochodu osobowego.
 - Powiązany widok: W03 (Ekran statusu aktywnego zgłoszenia).
@@ -135,19 +135,19 @@ F05 – Podgląd bieżącego statusu zgłoszenia i komunikatów
 
 ### 7. Kierunek kolejnej iteracji – v2
 
-Dodawanie zdjęć uszkodzeń (F06)
+**Dodawanie zdjęć uszkodzeń (F06)**
 - Cel: Ułatwienie dyspozytorowi oceny skali awarii i doboru odpowiedniego sprzętu (np. lawety z dźwigiem).
 - Zmiany w widokach: Dodanie przycisku „Dodaj zdjęcie” w W02 oraz podglądu miniaturki zdjęcia w W04. W01, W03: brak zmian.
 - Zmiany w danych: Nowa tabela Zdjecie (id PK, zgloszenie_id FK, sciezka_pliku, data_dodania) w relacji 1:N ze Zgłoszenie.
 - Zmiany w funkcjonalnościach: Rozszerzenie F03 o opcjonalne przesyłanie zdjęć oraz mechanizm ich usuwania po zakończeniu lub odrzuceniu zgłoszenia.
 
-Śledzenie położenia lawety na mapie (F07)
+**Śledzenie położenia lawety na mapie (F07)**
 - Cel: Zwiększenie komfortu kierowcy poprzez pokazanie realnego czasu i trasy dojazdu pomocy.
 - Zmiany w widokach: Dodanie interaktywnej mapy w W03 oraz nowego prostego widoku W05 (ekran kierowcy lawety do udostępniania lokalizacji). W01, W02, W04: brak zmian.
 - Zmiany w danych: Rozszerzenie istniejącej tabeli Laweta o pola aktualna_szerokosc_gps (liczba), aktualna_dlugosc_gps (liczba) oraz ostatnia_aktualizacja_gps (data i godzina).
 - Zmiany w funkcjonalnościach: Dodanie nowej roli użytkownika (Kierowca lawety), cykliczne wysyłanie współrzędnych GPS i wyświetlanie pozycji lawety na mapie w W03.
 
-Płatności bezgotówkowe w aplikacji po zakończeniu usługi (F08)
+**Płatności bezgotówkowe w aplikacji po zakończeniu usługi (F08)**
 - Cel: Usprawnienie rozliczenia usługi na drodze bez konieczności posiadania gotówki lub terminala u kierowcy lawety.
 - Zmiany w widokach: Dodanie podsumowania kosztu i przycisku „Opłać usługę” w W03 oraz pola na kwotę usługi i statusu płatności w W04. W01, W02: brak zmian.
 - Zmiany w danych: Nowa tabela Platnosc (id PK, zgloszenie_id FK, kwota, status_platnosci, data_platnosci) w relacji 1:1 ze Zgłoszenie.
