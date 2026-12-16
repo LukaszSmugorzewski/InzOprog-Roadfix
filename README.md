@@ -33,4 +33,21 @@ Dane wrażliwe (telefon, dokładna lokalizacja, zdjęcia) są widoczne dla dyspo
 | **F02** | Użytkownik może udostępnić lokalizację zdarzenia poprzez automatyczny odczyt współrzędnych GPS lub ręczne wpisanie adresu, gdy GPS nie jest dostępny lub użytkownik nie wyrazi zgody na dostęp do lokalizacji. | MVP |
 | **F03** | Użytkownik może podać podstawowe dane swojego pojazdu (marka, kolor, numer rejestracyjny), aby ułatwić identyfikację na drodze. | MVP |
 | **F04** | Dyspozytor (korzystając z wewnętrznego panelu webowego) może odebrać powiadomienie o zgłoszeniu, przypisać lawetę i zarządzać jego statusem: Oczekujące na dyspozytora, Przyjęte, Oczekujące na sprzęt, Laweta w drodze, Zakończone, Odrzucone (wraz z dodaniem powodu). | MVP |
-| **F05** | Użytkownik może sprawdzić zaktualizowany status swojego pojedynczego, bieżącego zgłoszenia oraz odczytać
+| **F05** | Użytkownik może sprawdzić zaktualizowany status swojego pojedynczego, bieżącego zgłoszenia oraz odczytać dodatkowe komunikaty (np. o kolejkowaniu lub powód ewentualnego odrzucenia). | MVP |
+| **F06** | Użytkownik może dodać opcjonalne zdjęcie uszkodzonego pojazdu lub sytuacji na drodze, co ułatwi dyspozytorowi dobór sprzętu. | MVP |
+| **F07** | Użytkownik może śledzić na wbudowanej mapie dokładne położenie jadącej do niego lawety, bazujące na danych o lokalizacji przesyłanych z osobnego urządzenia/modułu GPS kierowcy lawety. | Rozszerzenie |
+| **F08** | Użytkownik może podpiąć kartę płatniczą i opłacić usługę bezpośrednio w aplikacji po jej zrealizowaniu. | Rozszerzenie |
+
+## 5. Poza zakresem
+- Wbudowany czat tekstowy na żywo i połączenia głosowe (VoIP) bezpośrednio w aplikacji między użytkownikiem a kierowcą lawety.
+- Tryb offline: funkcja pozwalająca na wysłanie zgłoszenia wraz z koordynatami GPS za pomocą zakodowanej wiadomości SMS w przypadku całkowitego braku zasięgu internetu na trasie.
+
+## 6. Organizacja współpracy
+- **Wstępny podział zadań:** Łukasz zajmie się projektowaniem interfejsu (aplikacja mobilna) oraz funkcjonalnościami MVP; Wojciech odpowiedzialny będzie za bazę danych, architekturę panelu dyspozytora oraz dokumentację.
+- **Komunikacja:** aplikacja Discord i spotkania na uczelni.
+- **Aktualizacja ustaleń:** plik `README.md` na GitHubie.
+
+## 7. Odnośniki
+- **GitHub:** [InzOprog-Roadfix](https://github.com/LukaszSmugorzewski/InzOprog-Roadfix)
+- **LaboChat:** [roadfix.labochat.com](https://roadfix.labochat.com/)
+- **Road Map v1:** [docs/roadmap-v1.md](docs/roadmap-v1.md)
