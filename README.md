@@ -52,10 +52,19 @@ Kierowca śledzi postęp w widoku statusu, który aktualizuje się automatycznie
 - **LaboChat:** [roadfix.labochat.com](https://roadfix.labochat.com/)
 - **Road Map v1:** [docs/roadmap-v1.md](docs/roadmap-v1.md)
 - **Technologie i narzędzia:** [docs/technologie.md](docs/technologie.md)
-- **Prompty i decyzje v1:** [docs/prompty-v1.md](docs/prompty-v1.md)
-- **Testy v1:** [docs/testy-v1.md](docs/testy-v1.md)
+- **Prompty i testy (Lab 03):** [docs/prompty-v1.md](docs/prompty-v1.md), [docs/testy-v1.md](docs/testy-v1.md)
+- **Architektura MVC (v1.0):** [docs/architektura-mvc.md](docs/architektura-mvc.md)
+- **Prompty MVC (v1.0):** [docs/prompty-mvc-v1.0.md](docs/prompty-mvc-v1.0.md)
+- **Testy MVP (v1.0):** [docs/testy-v1.0.md](docs/testy-v1.0.md)
 
-## 8. Uruchomienie lokalne i inicjalizacja bazy (v1)
+## 8. Uruchomienie lokalne i inicjalizacja bazy (MVP v1.0 – MVC)
+
+### Struktura MVC (skrót)
+- **Model:** `db.py`, `schema.sql`, `models/uzytkownik.py`, `models/zgloszenie.py`
+- **Widok:** `templates/` (`base.html`, `w01_auth.html`, `w02_wezwanie.html`, `w03_status.html`, `w04_dyspozytor.html`), `static/style.css`
+- **Kontroler:** `app.py` (punkt startowy) oraz Blueprinty w `controllers/kierowca.py` i `controllers/dyspozytor.py`
+
+Szczegółowa mapa odpowiedzialności znajduje się w [docs/architektura-mvc.md](docs/architektura-mvc.md).
 
 ### Wymagania
 - Python 3 (z modułem `venv` i wbudowanym `sqlite3`)
