@@ -49,8 +49,7 @@ W02 – Formularz wezwania pomocy
 W03 – Status aktywnego zgłoszenia
 - Kto korzysta i po co: Kierowca – żeby sprawdzić, na jakim etapie jest jego wezwanie i czy laweta już wyjechała.   
 - Dane wprowadzane: Brak (tylko kliknięcie przycisku „Odśwież status”).   
-- Dane wyświetlane: Aktualny status zgłoszenia (np. „Oczekujące na dyspozytora”, „Przyjęte”, „Oczekujące na sprzęt”, „Laweta w drodze”), podsumowanie podanych danych auta i lokalizacji,
-- ewentualny komunikat od dyspozytora (np. powód odrzucenia) oraz przycisk „Odśwież”.   
+- Dane wyświetlane: Aktualny status zgłoszenia (np. „Oczekujące na dyspozytora”, „Przyjęte”, „Oczekujące na sprzęt”, „Laweta w drodze”), podsumowanie podanych danych auta i lokalizacji, ewentualny komunikat od dyspozytora (np. powód odrzucenia) oraz przycisk „Odśwież”.   
 - Po poprawnym działaniu: Po kliknięciu „Odśwież” (lub po wejściu na ekran) pokazuje się aktualny status z bazy. Gdy status zmieni się na „Zakończone” lub „Odrzucone”, pojawia się przycisk - powrotu do nowego zgłoszenia (W02).   
 - Po błędzie: Brak zasięgu/internetu – komunikat „Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie”.   
 
