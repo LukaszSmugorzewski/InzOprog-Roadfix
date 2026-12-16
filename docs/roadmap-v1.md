@@ -1,5 +1,6 @@
 
 1. Cel i granice wersji v1
+   
 -Tytuł projektu: Roadfix – aplikacja mobilna dla kierowców do szybszego wzywania pomocy drogowej.
 -Główny odbiorca: Kierowcy samochodów osobowych potrzebujący pomocy technicznej na drodze oraz dyspozytorzy firmy pomocy drogowej.
 -Główny cel v1: Umożliwienie kierowcy szybkiego wysłania zgłoszenia awarii z lokalizacją i danymi auta oraz zapewnienie dyspozytorowi możliwości jego obsługi.
