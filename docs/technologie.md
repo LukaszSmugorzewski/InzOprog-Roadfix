@@ -2,7 +2,7 @@
 
 ## Wykorzystywany czat AI
 - Łukasz: Gemini (plan bezpłatny)
-- Wojciech: [wpisz nazwę czatu używanego przez Wojtka]
+- Wojciech: ChatGPT (plan bezpłatny)
 
 ## Zestaw technologii i role składników
 
