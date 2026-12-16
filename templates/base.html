@@ -10,11 +10,11 @@
     <header>
         <h1>RoadFix v1</h1>
         <nav>
-            <a href="{{ url_for('w01_auth') }}">W01: Logowanie</a>
-            <a href="{{ url_for('w02_wezwanie') }}">W02: Wezwij pomoc</a>
-            <a href="{{ url_for('w03_status') }}">W03: Mój status</a>
-            <a href="{{ url_for('w04_dyspozytor') }}">W04: Panel dyspozytora</a>
-        </nav>
+    <a href="{{ url_for('kierowca.w01_auth') }}">W01: Logowanie</a>
+    <a href="{{ url_for('kierowca.w02_wezwanie') }}">W02: Wezwij pomoc</a>
+    <a href="{{ url_for('kierowca.w03_status') }}">W03: Mój status</a>
+    <a href="{{ url_for('dyspozytor.w04_dyspozytor') }}">W04: Panel dyspozytora</a>
+</nav>
     </header>
     <main>
         {% with messages = get_flashed_messages(with_categories=true) %}

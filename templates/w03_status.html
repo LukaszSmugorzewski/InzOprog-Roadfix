@@ -3,7 +3,7 @@
 <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center;">
         <h2>W03 – Status zgłoszenia (F05)</h2>
-        <a href="{{ url_for('wyloguj') }}">Wyloguj ({{ session.uzytkownik_tel }})</a>
+        <a href="{{ url_for('kierowca.wyloguj') }}">Wyloguj ({{ session.uzytkownik_tel }})</a>
     </div>
 
     <div id="net-error" class="alert" style="display:none;">
@@ -13,7 +13,7 @@
     {% if not zgloszenie %}
         <div class="info">
             Nie masz jeszcze żadnego zgłoszenia.
-            <a href="{{ url_for('w02_wezwanie') }}">Przejdź do formularza wezwania pomocy (W02)</a>.
+            <a href="{{ url_for('kierowca.w02_wezwanie') }}">Przejdź do formularza wezwania pomocy (W02)</a>.
         </div>
     {% else %}
         {% set zamkniete = zgloszenie.status in ['Zakończone', 'Odrzucone'] %}
@@ -83,7 +83,7 @@
                 </div>
             {% endif %}
 
-            <a href="{{ url_for('w02_wezwanie') }}">
+            <a href="{{ url_for('kierowca.w02_wezwanie') }}">
                 <button type="button">Utwórz nowe zgłoszenie (W02)</button>
             </a>
         {% endif %}

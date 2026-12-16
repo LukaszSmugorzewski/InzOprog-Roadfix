@@ -3,7 +3,7 @@
 <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center;">
         <h2>W02 – Formularz wezwania pomocy (F02, F03)</h2>
-        <a href="{{ url_for('wyloguj') }}">Wyloguj ({{ session.uzytkownik_tel }})</a>
+        <a href="{{ url_for('kierowca.wyloguj') }}">Wyloguj ({{ session.uzytkownik_tel }})</a>
     </div>
 
     <div class="alert">
@@ -13,7 +13,7 @@
     {% if aktywne %}
         <div class="info">
             Masz już jedno aktywne zgłoszenie (#{{ aktywne.id }} – <strong>{{ aktywne.status }}</strong>).
-            <a href="{{ url_for('w03_status') }}">Przejdź do W03</a>.
+            <a href="{{ url_for('kierowca.w03_status') }}">Przejdź do W03</a>.
         </div>
     {% else %}
         <p id="gps-status" class="info">Pobieranie współrzędnych GPS...</p>

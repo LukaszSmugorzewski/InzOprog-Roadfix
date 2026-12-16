@@ -3,7 +3,7 @@
 {% if not zalogowany %}
     <div class="card">
         <h2>W04 – Logowanie dyspozytora (F04)</h2>
-        <form method="POST" action="{{ url_for('w04_login') }}">
+        <form method="POST" action="{{ url_for('dyspozytor.w04_login') }}">
             <label>Login:</label>
             <input type="text" name="login" placeholder="dyspozytor1" required>
             <label>Hasło:</label>
