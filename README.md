@@ -50,6 +50,7 @@ Komunikacja: aplikacja Discord i spotkania na uczelni.
 Aktualizacja ustaleń: plik README na GitHub.
 
 8. Odnośniki:
+   
 GitHub - https://github.com/LukaszSmugorzewski/InzOprog-Roadfix
 
 Labochat - https://roadfix.labochat.com/
