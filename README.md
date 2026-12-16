@@ -54,8 +54,8 @@ Kierowca śledzi postęp w widoku statusu, który aktualizuje się automatycznie
 - **Technologie i narzędzia:** [docs/technologie.md](docs/technologie.md)
 - **Prompty i testy (Lab 03):** [docs/prompty-v1.md](docs/prompty-v1.md), [docs/testy-v1.md](docs/testy-v1.md)
 - **Architektura MVC (v1.0):** [docs/architektura-mvc.md](docs/architektura-mvc.md)
-- **Prompty MVC (v1.0):** [docs/prompty-mvc-v1.0.md](docs/prompty-mvc-v1.0.md)
-- **Testy MVP (v1.0):** [docs/testy-v1.0.md](docs/testy-v1.0.md)
+- **Prompty MVC (v1.0):** [docs/prompty-mvc-v1.0.md](docs/prompty-mvc-v1.md)
+- **Testy MVP (v1.0):** [docs/testy-v1.0.md](docs/testy-v1.md)
 
 ## 8. Uruchomienie lokalne i inicjalizacja bazy (MVP v1.0 – MVC)
 
