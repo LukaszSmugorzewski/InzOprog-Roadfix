@@ -1,0 +1,16 @@
+# Środowisko wirtualne
+.venv/
+venv/
+
+# Pliki cache Pythona
+__pycache__/
+*.pyc
+
+# Lokalna baza danych SQLite (docelowo)
+*.db
+*.sqlite
+*.sqlite3
+
+# Pliki IDE
+.vscode/
+.idea/

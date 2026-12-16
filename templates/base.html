@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadFix v1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>RoadFix v1</h1>
+        <nav>
+            <a href="{{ url_for('w01_auth') }}">W01: Logowanie</a>
+            <a href="{{ url_for('w02_wezwanie') }}">W02: Wezwij pomoc</a>
+            <a href="{{ url_for('w03_status') }}">W03: Mój status</a>
+            <a href="{{ url_for('w04_dyspozytor') }}">W04: Panel dyspozytora</a>
+        </nav>
+    </header>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="{{ 'alert' if category == 'error' else 'info' }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

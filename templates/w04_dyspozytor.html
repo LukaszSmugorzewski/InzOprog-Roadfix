@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+{% if not zalogowany %}
+    <div class="card">
+        <h2>W04 – Logowanie dyspozytora (F04)</h2>
+        <form method="POST" action="{{ url_for('w04_login') }}">
+            <label>Login:</label>
+            <input type="text" name="login" placeholder="dyspozytor1" required>
+            <label>Hasło:</label>
+            <input type="password" name="haslo" placeholder="admin123" required>
+            <button type="submit">Zaloguj do panelu</button>
+        </form>
+    </div>
+{% else %}
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2>W04 – Panel dyspozytora ({{ session.dyspozytor_nazwa }})</h2>
+        <a href="{{ url_for('w04_wyloguj') }}">Wyloguj</a>
+    </div>
+
+    {% if not zgloszenia %}
+        <div class="card">Brak aktywnych zgłoszeń. Panel odświeża się automatycznie co 8 sekund.</div>
+    {% endif %}
+
+    {% for z in zgloszenia %}
+    <div class="card">
+        <p>
+            <strong>Zgłoszenie #{{ z.id }}</strong> ({{ z.data_utworzenia }}) –
+            <span class="badge">{{ z.status }}</span>
+            {% if z.status == 'Oczekujące na dyspozytora' %}
+                <span class="badge" style="background:#dc2626; color:#fff;">NOWE</span>
+            {% endif %}
+        </p>
+        <p><strong>Telefon kierowcy:</strong> {{ z.telefon }}</p>
+        <p><strong>Lokalizacja:</strong>
+            {% if z.szerokosc_gps and z.dlugosc_gps %}
+                GPS: {{ z.szerokosc_gps }}, {{ z.dlugosc_gps }}
+            {% endif %}
+            {% if z.adres_reczny %}
+                | Adres: {{ z.adres_reczny }}
+            {% endif %}
+        </p>
+        <p><strong>Pojazd:</strong> {{ z.marka_pojazdu }}, {{ z.kolor_pojazdu }}, {{ z.nr_rejestracyjny_pojazdu }}</p>
+
+        <form method="POST">
+            <input type="hidden" name="zgloszenie_id" value="{{ z.id }}">
+
+            <label>Status:</label>
+            <select name="status">
+                {% for s in statusy %}
+                    <option value="{{ s }}" {% if s == z.status %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Przypisz lawetę (tylko dostępne lub obecnie przypisana):</label>
+            <select name="laweta_id">
+                <option value="">-- brak --</option>
+                {% for l in lawety %}
+                    {% if l.czy_dostepna or l.id == z.laweta_id %}
+                        <option value="{{ l.id }}" {% if l.id == z.laweta_id %}selected{% endif %}>
+                            {{ l.nr_rejestracyjny }} ({{ l.opis_pojazdu }})
+                        </option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+
+            <label>Powód odrzucenia (wymagany dla „Odrzucone”):</label>
+            <input type="text" name="powod_odrzucenia" value="{{ z.powod_odrzucenia or '' }}">
+
+            <button type="submit">Zapisz zmiany</button>
+        </form>
+    </div>
+    {% endfor %}
+
+    <script>
+        // Auto-odświeżanie co 8s (wstrzymane, gdy dyspozytor pisze w polu tekstowym)
+        setInterval(() => {
+            if (document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
+                window.location.reload();
+            }
+        }, 8000);
+    </script>
+{% endif %}
+{% endblock %}

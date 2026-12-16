@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>W03 – Status zgłoszenia (F05)</h2>
+        <a href="{{ url_for('wyloguj') }}">Wyloguj ({{ session.uzytkownik_tel }})</a>
+    </div>
+
+    <div id="net-error" class="alert" style="display:none;">
+        Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.
+    </div>
+
+    {% if not zgloszenie %}
+        <div class="info">
+            Nie masz jeszcze żadnego zgłoszenia.
+            <a href="{{ url_for('w02_wezwanie') }}">Przejdź do formularza wezwania pomocy (W02)</a>.
+        </div>
+    {% else %}
+        {% set zamkniete = zgloszenie.status in ['Zakończone', 'Odrzucone'] %}
+
+        <p>
+            <strong>Zgłoszenie #{{ zgloszenie.id }}</strong> –
+            <span class="badge">{{ zgloszenie.status }}</span>
+        </p>
+        <p><strong>Data utworzenia:</strong> {{ zgloszenie.data_utworzenia }}</p>
+        {% if zgloszenie.data_zakonczenia %}
+            <p><strong>Data zakończenia:</strong> {{ zgloszenie.data_zakonczenia }}</p>
+        {% endif %}
+
+        <p>
+            <strong>Pojazd:</strong> {{ zgloszenie.marka_pojazdu }}, {{ zgloszenie.kolor_pojazdu }}
+            {% if not zamkniete and zgloszenie.nr_rejestracyjny_pojazdu %}
+                ({{ zgloszenie.nr_rejestracyjny_pojazdu }})
+            {% endif %}
+        </p>
+
+        {% if not zamkniete %}
+            <p>
+                <strong>Lokalizacja:</strong>
+                {% if zgloszenie.szerokosc_gps and zgloszenie.dlugosc_gps %}
+                    GPS: {{ zgloszenie.szerokosc_gps }}, {{ zgloszenie.dlugosc_gps }}
+                {% endif %}
+                {% if zgloszenie.adres_reczny %}
+                    {% if zgloszenie.szerokosc_gps %} | {% endif %}
+                    Adres / wskazówka: {{ zgloszenie.adres_reczny }}
+                {% endif %}
+            </p>
+
+            {% if zgloszenie.laweta_rejestracja %}
+                <p>
+                    <strong>Przypisana laweta:</strong>
+                    {{ zgloszenie.laweta_rejestracja }} ({{ zgloszenie.laweta_opis }})
+                </p>
+            {% endif %}
+
+            <button type="button" onclick="odswiezStatus()">Odśwież status</button>
+            <p style="font-size:0.85rem; color:#6b7280; margin-top:0.5rem;">
+                Widok odświeża się automatycznie co 12 sekund.
+            </p>
+
+            <script>
+                async function odswiezStatus() {
+                    const errEl = document.getElementById("net-error");
+                    try {
+                        const res = await fetch(window.location.href, { cache: "no-store" });
+                        if (!res.ok) throw new Error("Błąd odpowiedzi");
+                        window.location.reload();
+                    } catch (e) {
+                        errEl.style.display = "block";
+                    }
+                }
+                setInterval(odswiezStatus, 12000);
+            </script>
+        {% else %}
+            <div class="info">
+                Dane wrażliwe (lokalizacja oraz numer rejestracyjny) zostały usunięte po zakończeniu obsługi.
+            </div>
+
+            {% if zgloszenie.status == 'Odrzucone' %}
+                <div class="alert">
+                    <strong>Powód odrzucenia:</strong> {{ zgloszenie.powod_odrzucenia }}<br>
+                    W razie dalszej potrzeby skontaktuj się ze swoim ubezpieczycielem (Assistance) lub inną lokalną pomocą drogową.
+                </div>
+            {% endif %}
+
+            <a href="{{ url_for('w02_wezwanie') }}">
+                <button type="button">Utwórz nowe zgłoszenie (W02)</button>
+            </a>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

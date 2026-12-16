@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>W01 – Logowanie kierowcy (F01)</h2>
+    <form method="POST">
+        <input type="hidden" name="akcja" value="logowanie">
+        <label>Numer telefonu:</label>
+        <input type="text" name="numer_telefonu" placeholder="+48600100200" required>
+
+        <label>Hasło:</label>
+        <input type="password" name="haslo" placeholder="haslo123" required>
+
+        <button type="submit">Zaloguj się</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Rejestracja nowego konta (weryfikacja SMS)</h3>
+    {% if not oczekuje_kod_reg %}
+        <form method="POST">
+            <input type="hidden" name="akcja" value="rejestracja_start">
+            <label>Numer telefonu:</label>
+            <input type="text" name="numer_telefonu" placeholder="+48600111222" required>
+            <label>E-mail (do korespondencji):</label>
+            <input type="email" name="email" placeholder="jan@example.com" required>
+            <label>Hasło:</label>
+            <input type="password" name="haslo" required>
+            <button type="submit">Wyślij kod SMS</button>
+        </form>
+    {% else %}
+        <form method="POST">
+            <input type="hidden" name="akcja" value="rejestracja_potwierdz">
+            <label>Wpisz 4-cyfrowy kod SMS:</label>
+            <input type="text" name="kod_sms" required>
+            <button type="submit">Potwierdź i załóż konto</button>
+        </form>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Nie pamiętam hasła (reset kodem SMS)</h3>
+    {% if not oczekuje_kod_reset %}
+        <form method="POST">
+            <input type="hidden" name="akcja" value="reset_start">
+            <label>Numer telefonu:</label>
+            <input type="text" name="numer_telefonu" required>
+            <button type="submit">Wyślij kod resetu SMS</button>
+        </form>
+    {% else %}
+        <form method="POST">
+            <input type="hidden" name="akcja" value="reset_potwierdz">
+            <label>Kod SMS:</label>
+            <input type="text" name="kod_sms" required>
+            <label>Nowe hasło:</label>
+            <input type="password" name="nowe_haslo" required>
+            <button type="submit">Zmień hasło</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}
