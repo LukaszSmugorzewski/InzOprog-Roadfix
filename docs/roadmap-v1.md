@@ -119,6 +119,16 @@ Oczekiwane działanie: Użytkownik w W03 widzi aktualny etap realizacji swojego 
 Warunek potwierdzający: Status i komunikaty widoczne w W03 są zgodne z aktualnym stanem rekordu w tabeli Zgłoszenie.
 Sytuacja błędna / ograniczenie: Brak połączenia z internetem podczas odświeżania – aplikacja zachowuje ostatni pobrany status na ekranie i wyświetla komunikat o braku sieci z opcją ręcznego ponowienia próby.
 
+6. Mapa prac dla iteracji v1
+
+Etap / Zadanie                        Osoba odpowiedzialna   Zależność              Termin           Oczekiwany rezultat
+Cel i granice v1                      Łukasz, Wojciech       README z Lab 01        04.11.2026       Spisany cel v1 i wybrane funkcje MVP (F01-F05).
+Projekt widoków (W01-W03)             Łukasz                 Cel i granice v1       10.12.2026       Szkice ekranów kierowcy + opis danych i błędów.
+Projekt widoku (W04 - dyspozytor)     Wojciech               Cel i granice v1       10.12.2026       Szkic panelu webowego + obsługa statusów i lawet.
+Projekt struktury bazy danych         Wojciech               Widoki W01-W04         11.12.2026       Tabele, pola, klucze PK/FK i schemat relacji 1:N.
+Szczegółowy opis funkcji F01-F05      Łukasz, Wojciech       Widoki i baza          12.12.2026       Opisy działania, warunków poprawności i błędów.
+Sprawdzenie spójności i publikacja    Łukasz, Wojciech       Wszystkie powyższe     16.12.2026       Zaktualizowane README, roadmap-v1, szkice i commity.
+
 7. Kierunek kolejnej iteracji – v2
 
 Dodawanie zdjęć uszkodzeń (F06)
