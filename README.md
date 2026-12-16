@@ -51,3 +51,21 @@ Kierowca śledzi postęp w widoku statusu, który aktualizuje się automatycznie
 - **GitHub:** [InzOprog-Roadfix](https://github.com/LukaszSmugorzewski/InzOprog-Roadfix)
 - **LaboChat:** [roadfix.labochat.com](https://roadfix.labochat.com/)
 - **Road Map v1:** [docs/roadmap-v1.md](docs/roadmap-v1.md)
+- **Technologie i narzędzia:** [docs/technologie.md](docs/technologie.md)
+- **Prompty i decyzje v1:** [docs/prompty-v1.md](docs/prompty-v1.md)
+- **Testy v1:** [docs/testy-v1.md](docs/testy-v1.md)
+
+## 8. Uruchomienie lokalne i inicjalizacja bazy (v1)
+
+### Wymagania
+- Python 3 (z modułem `venv` i wbudowanym `sqlite3`)
+- Git
+
+### Instalacja i start – Windows (PowerShell)
+```powershell
+git clone [https://github.com/LukaszSmugorzewski/InzOprog-Roadfix.git](https://github.com/LukaszSmugorzewski/InzOprog-Roadfix.git)
+cd InzOprog-Roadfix
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe init_db.py
+.\.venv\Scripts\python.exe -m flask --app app run
