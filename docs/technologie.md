@@ -2,7 +2,7 @@
 
 ## Wykorzystywany czat AI
 - Łukasz: Gemini (wariant bezpłatny)
-- Wojciech: [wpisz nazwę czatu AI Wojtka]
+- Wojciech: Gemini (wariant bezpłatny)
 
 ## Zestaw technologii i role składników
 
