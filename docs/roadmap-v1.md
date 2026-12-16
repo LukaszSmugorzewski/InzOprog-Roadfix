@@ -56,8 +56,7 @@ W03 – Status aktywnego zgłoszenia
 W04 – Panel dyspozytora (widok webowy)
 - Kto korzysta i po co: Dyspozytor – żeby odbierać nowe wezwania od kierowców, ręcznie przypisywać dostępną lawetę i zmieniać statusy.   
 - Dane wprowadzane: Wybór nowego statusu z listy, wybór dostępnej lawety z listy oraz opcjonalny powód odrzucenia.   
-- Dane wyświetlane: Pasek górny z przyciskiem „Wyloguj”, tabela/lista aktywnych zgłoszeń (numer telefonu kierowcy, współrzędne GPS lub ręczny adres, dane auta, aktualny status) oraz
-- przyciski zapisu zmian przy każdym wierszu.   
+- Dane wyświetlane: Pasek górny z przyciskiem „Wyloguj”, tabela/lista aktywnych zgłoszeń (numer telefonu kierowcy, współrzędne GPS lub ręczny adres, dane auta, aktualny status) oraz przyciski zapisu zmian przy każdym wierszu.   
 - Po poprawnym działaniu: Zmiana zapisuje się w bazie i wyskakuje komunikat „Zaktualizowano status zgłoszenia”. Po ustawieniu „Zakończone” lub „Odrzucone” zgłoszenie znika z listy aktywnych (dane wrażliwe nie są już widoczne).  
 - Po błędzie: Próba ustawienia statusu „Odrzucone” bez wpisania powodu blokuje zapis i pokazuje komunikat „Wpisz powód odrzucenia zgłoszenia”.
 
