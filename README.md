@@ -52,3 +52,4 @@ Aktualizacja ustaleń: plik README na GitHub.
 8. Odnośniki:
 GitHub - https://github.com/LukaszSmugorzewski/InzOprog-Roadfix
 Labochat - https://roadfix.labochat.com/
+roadmap-v1 - https://github.com/LukaszSmugorzewski/InzOprog-Roadfix/blob/main/docs/roadmap-v1.md
